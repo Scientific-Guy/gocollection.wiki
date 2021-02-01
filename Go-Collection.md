@@ -110,3 +110,43 @@ Runs the callback function with each registered key and value
 ```go
 func (self CollectionConstructor) ForEach(callback func(value interface{}, key string))
 ```
+
+### Find
+
+Runs the callback function with each registered key and value. If any dataset passes the test will return that key and value else will return false in the found tupule!
+
+```go
+func (self CollectionConstructor) Find(callback func(value interface{}, key string) bool) (value interface{}, found bool)
+```
+
+### Filter
+
+Runs the callback on every registered key and value. Sends a new collection with the datasets which have passed the callback!
+
+```go
+func (self CollectionConstructor) Filter(callback func(value interface{}, key string) bool) CollectionConstructor
+```
+
+### Sweep
+
+Runs the callback on every registered key and value. If it fails the callback, will delete it from the cache!
+
+```go
+func (self CollectionConstructor) Sweep(callback func(value interface{}, key string) bool)
+```
+
+### Map
+
+Runs the callback on every registered key and value. Replaces the values of each key with the value returned by the callback!
+
+```go
+func (self CollectionConstructor) Map(callback func(value interface{}, key string) interface{}) CollectionConstructor
+```
+
+### Concat
+
+Adds all the keys and values of other collections too!
+
+```go
+func (self CollectionConstructor) Concat(collections ...CollectionConstructor)
+```
