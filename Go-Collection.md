@@ -4,6 +4,8 @@ Currently there is no brief docs for this module but here is some quickdocs for 
 
 ## Structs
 
+### CollectionConstructor
+
 The struct which is returned by the Collection function!
 
 ```go
@@ -12,6 +14,8 @@ type CollectionConstructor struct {
 }
 ```
 
+### Dataset
+
 A very basic dataset which consists of key and value fields!
 
 ```go
@@ -19,6 +23,14 @@ type Dataset struct {
 	key   string
 	value interface{}
 }
+```
+
+### Collection
+
+The main collection function which returns the collection constructor!
+
+```go
+func Collection() CollectionConstructor
 ```
 
 ## Methods
